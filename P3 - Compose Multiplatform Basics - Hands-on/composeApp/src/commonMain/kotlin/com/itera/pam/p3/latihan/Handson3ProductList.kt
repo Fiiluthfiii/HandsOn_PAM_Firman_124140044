@@ -14,9 +14,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 
-// Hands-on 3: Product List (lihat slide "P3 - Compose Multiplatform Basics.pdf" hal. 32)
-// Tugas: Tampilkan daftar produk (gambar, nama, harga) menggunakan Card + Row + Column.
-
 data class Produk(val nama: String, val harga: String, val warna: Color)
 
 val daftarProdukContoh = listOf(

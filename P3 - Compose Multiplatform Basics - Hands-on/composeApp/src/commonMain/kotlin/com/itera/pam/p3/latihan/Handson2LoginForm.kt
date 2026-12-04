@@ -16,9 +16,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 
-// Hands-on 2: Login Form (lihat slide "P3 - Compose Multiplatform Basics.pdf" hal. 31)
-// Tugas: Buat form login dengan username, password, dan tombol login.
-
 @Composable
 fun LoginForm(onLogin: (String, String) -> Unit) {
     var username by remember { mutableStateOf("") }

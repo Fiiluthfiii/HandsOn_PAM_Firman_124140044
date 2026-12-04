@@ -18,9 +18,6 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 
-// Hands-on 1: ProfileCard (lihat slide "P3 - Compose Multiplatform Basics.pdf" hal. 30)
-// Tugas: Buat komponen ProfileCard dengan avatar, nama, dan bio.
-
 @Composable
 fun ProfileCard(name: String, bio: String) {
     Card(
