@@ -16,17 +16,10 @@ import androidx.compose.ui.unit.dp
 import com.itera.pam.p10.MockAiRepository
 import kotlinx.coroutines.launch
 
-// Hands-on 2: Prompt Engineering — System Instruction
-// Tugas: lengkapi buildPrompt() agar menambahkan instruksi "system" di depan
-// pertanyaan pengguna, supaya gaya jawaban AI konsisten.
-
 fun buildPrompt(userInput: String): String {
-    // TODO 1: Buat systemInstruction, misalnya:
-    //   "Kamu adalah asisten yang menjawab singkat, maksimal 2 kalimat, dalam Bahasa Indonesia."
-    // TODO 2: Gabungkan systemInstruction + userInput jadi satu prompt lengkap
-    //         (mis. dipisah baris kosong), lalu return hasilnya.
-
-    return userInput // TODO: masih mengembalikan input mentah, belum ada instruksi sistem
+    val systemInstruction =
+        "Kamu adalah asisten yang menjawab singkat, maksimal 2 kalimat, dalam Bahasa Indonesia."
+    return "$systemInstruction\n\nPertanyaan pengguna: $userInput"
 }
 
 private val mockRepository = MockAiRepository()
@@ -40,16 +33,21 @@ fun Handson2Screen() {
 
     Column(modifier = Modifier.padding(16.dp)) {
         Text("Hands-on 2: Prompt Engineering")
-        OutlinedTextField(value = input, onValueChange = { input = it }, label = { Text("Pertanyaan") })
+        OutlinedTextField(
+            value = input,
+            onValueChange = { input = it },
+            label = { Text("Pertanyaan") }
+        )
         Button(onClick = {
-            promptPreview = buildPrompt(input)
+            val prompt = buildPrompt(input)
+            promptPreview = prompt
             scope.launch {
-                answer = mockRepository.ask(promptPreview).getOrElse { "Error: ${it.message}" }
+                answer = mockRepository.ask(prompt)
+                    .getOrElse { "Error: ${it.message}" }
             }
         }) {
             Text("Kirim (dengan System Instruction)")
         }
-
         Text("Prompt yang dikirim ke AI:")
         Text(promptPreview.ifBlank { "(belum dikirim)" })
         Text("Jawaban AI (mock):")
