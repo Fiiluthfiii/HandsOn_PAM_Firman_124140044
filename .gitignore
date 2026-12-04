@@ -1,5 +1,8 @@
 # Tool/session state (oh-my-claudecode, dsb) — bukan bagian dari materi
 .omc/
 
+# Cache Gradle sementara untuk pengujian lokal
+.gradle-test/
+
 # OS cruft
 .DS_Store
